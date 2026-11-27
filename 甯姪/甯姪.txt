@@ -1,0 +1,45 @@
+1.天气api url：
+    http://t.weather.itboy.net/api/weather/city/101030100
+
+2.gradle添加:
+    （1） 如果用volley，添加以下依赖
+    implementation("com.android.volley:volley:1.2.1")
+    implementation("com.google.code.gson:gson:2.13.2")
+
+    （2）如果用retrofit，添加以下依赖
+    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+    implementation("com.squareup.retrofit2:adapter-rxjava2:3.0.0")
+    implementation("io.reactivex.rxjava2:rxjava:2.2.21")
+    implementation("io.reactivex.rxjava2:rxandroid:2.1.1")
+
+3.如果gradle下载缓慢，请替换gradle下载仓库repositories：
+ 	maven("https://maven.aliyun.com/repository/gradle-plugin")
+        maven("https://maven.aliyun.com/repository/google")
+        maven("https://maven.aliyun.com/nexus/content/groups/public/")
+        maven("https://maven.aliyun.com/repository/jcenter")
+
+4.json自动生成kotlin类文件:
+   在Android studio->preferences->Plugins 安装插件：JsonToKotlinClass
+   两种安装方式：第一种搜索安装； 第二种，离线安装JsonToKotlinClass-3.7.4.jar
+
+5.Android模拟器不能上网，则通过下面方法启动模拟器：
+xxx/Android/sdk/emulator/emulator -avd Pixel_2_API_29 -dns-server 8.8.8.8,114.114.114.114
+
+6.kotlin读取raw文件的函数：
+
+fun readFileFromRaw(rawName: Int): String? {
+    try {
+        val inputReader = InputStreamReader(resources.openRawResource(rawName))
+        val bufReader = BufferedReader(inputReader)
+        var line: String? = ""
+        var result: String? = ""
+        while (bufReader.readLine().also({ line = it }) != null) {
+            result += line
+        }
+        return result
+    } catch (e: Exception) {
+        e.printStackTrace()
+    }
+    return ""
+}
